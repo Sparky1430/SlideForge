@@ -49,96 +49,91 @@ const CreateSlides = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center mb-6">Créer une diapositive</h2>
+  <div className="page-container">
+    <div className="form-card">
+      <h2 className="form-title">Créer une diapositive</h2>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="deckId" className="block text-sm font-medium text-gray-700">
-              ID du deck
-            </label>
-            <input
-              type="number"
-              id="deckId"
-              name="deckId"
-              value={formData.deckId}
-              onChange={handleChange}
-              required
-              className="mt-1 w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
-              placeholder="Entrez l’ID du deck"
-            />
-          </div>
+      <form onSubmit={handleSubmit} className="form-content">
+        <div className="form-group">
+          <label htmlFor="deckId" className="form-label">
+            ID du deck
+          </label>
+          <input
+            type="number"
+            id="deckId"
+            name="deckId"
+            value={formData.deckId}
+            onChange={handleChange}
+            required
+            className="form-input"
+            placeholder="Entrez l’ID du deck"
+          />
+        </div>
 
-          <div>
-            <label htmlFor="title" className="block text-sm font-medium text-gray-700">
-              Titre de la diapositive
-            </label>
-            <input
-              type="text"
-              id="title"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-              required
-              className="mt-1 w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
-              placeholder="Ex : Introduction à la physique"
-            />
-          </div>
+        <div className="form-group">
+          <label htmlFor="title" className="form-label">
+            Titre de la diapositive
+          </label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+            className="form-input"
+            placeholder="Ex : Introduction à la physique"
+          />
+        </div>
 
-          <div>
-            <label htmlFor="content" className="block text-sm font-medium text-gray-700">
-              Contenu
-            </label>
-            <textarea
-              id="content"
-              name="content"
-              value={formData.content}
-              onChange={handleChange}
-              required
-              rows="4"
-              className="mt-1 w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
-              placeholder="Saisissez le contenu de la diapositive..."
-            />
-          </div>
+        <div className="form-group">
+          <label htmlFor="content" className="form-label">
+            Contenu
+          </label>
+          <textarea
+            id="content"
+            name="content"
+            value={formData.content}
+            onChange={handleChange}
+            required
+            rows="4"
+            className="form-textarea"
+            placeholder="Saisissez le contenu de la diapositive..."
+          />
+        </div>
 
-          <div>
-            <label htmlFor="order" className="block text-sm font-medium text-gray-700">
-              Ordre (facultatif)
-            </label>
-            <input
-              type="number"
-              id="order"
-              name="order"
-              value={formData.order}
-              onChange={handleChange}
-              className="mt-1 w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
-              placeholder="Ex : 1"
-            />
-          </div>
+        <div className="form-group">
+          <label htmlFor="order" className="form-label">
+            Ordre (facultatif)
+          </label>
+          <input
+            type="number"
+            id="order"
+            name="order"
+            value={formData.order}
+            onChange={handleChange}
+            className="form-input"
+            placeholder="Ex : 1"
+          />
+        </div>
 
-          {error && <p className="text-red-500 text-sm text-center mt-2">{error}</p>}
-          {success && <p className="text-green-600 text-sm text-center mt-2">{success}</p>}
+        {error && <p className="form-error">{error}</p>}
+        {success && <p className="form-success">{success}</p>}
 
-          <button
-            type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition duration-200"
-          >
-            Créer la diapositive
-          </button>
-        </form>
+        <button type="submit" className="btn-submit">
+          Créer la diapositive
+        </button>
+      </form>
 
-        <p className="text-sm text-center text-gray-600 mt-4">
-          <button
-            onClick={() => navigate(-1)}
-            className="text-blue-600 hover:underline"
-          >
-            ← Retour
-          </button>
-        </p>
-      </div>
+      <p className="form-footer">
+        <button onClick={() => navigate(-1)} className="btn-back">
+          ← Retour
+        </button>
+      </p>
     </div>
-  );
+  </div>
+);
+
 };
 
 export default CreateSlides;

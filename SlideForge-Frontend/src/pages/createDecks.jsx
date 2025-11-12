@@ -31,48 +31,62 @@ const CreateDeck = () => {
   };
 
   return (
-    <div className="page-container">
-      <h1>Créer un Deck</h1>
-      <form onSubmit={handleSubmit} className="form-container">
-        <label>
-          Titre du deck :
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-          />
-        </label>
+  <div className="page-container">
+  <div className="form-card">
+    <h1 className="form-title">Créer un Deck</h1>
+    <form onSubmit={handleSubmit} className="form-content">
+      <label className="form-group">
+        <span className="form-label">Titre du deck :</span>
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+          className="form-input"
+        />
+      </label>
 
-        <label>
-          Thème :
-          <select value={theme} onChange={(e) => setTheme(e.target.value)} required>
-            {themesDisponibles.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </label>
+      <label className="form-group">
+        <span className="form-label">Thème :</span>
+        <select
+          value={theme}
+          onChange={(e) => setTheme(e.target.value)}
+          required
+          className="form-select"
+        >
+          {themesDisponibles.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+      </label>
 
-        <label>
-          Ratio :
-          <select value={ratio} onChange={(e) => setRatio(e.target.value)}>
-            {ratiosDisponibles.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
-        </label>
+      <label className="form-group">
+        <span className="form-label">Ratio :</span>
+        <select
+          value={ratio}
+          onChange={(e) => setRatio(e.target.value)}
+          className="form-select"
+        >
+          {ratiosDisponibles.map((r) => (
+            <option key={r} value={r}>
+              {r}
+            </option>
+          ))}
+        </select>
+      </label>
 
-        {/* Supprime l'onClick : le submit appelle handleSubmit qui gère la navigation */}
-        <button type="submit">Créer le deck</button>
+      <button type="submit" className="btn-submit">
+        Créer le deck
+      </button>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
-      </form>
+      {error && <p className="form-error">{error}</p>}
+    </form>
     </div>
-  );
+  </div>
+);
+
 };
 
 export default CreateDeck;
